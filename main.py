@@ -1,5 +1,7 @@
 from pathlib import Path
 import flet as ft
+from flet.controls.material import expansion_tile
+
 import backend
 import os
 import asyncio
@@ -8,10 +10,17 @@ def main(page: ft.Page):
     page.window.width = 1000
     page.window.height = 600
     page.title = "PSVR2Toolkit Installer"
-    page.add(ft.Text("PSVR2Toolkit Installer",size = 35, weight = ft.FontWeight.BOLD))
     filepathinput = ft.TextField(label = "Install Directory", value = backend.getfilepath() or "")
     installbutton = ft.Button(content = "Install", on_click = lambda e: tryinstall(filepathinput.value))
-    page.add(ft.Row([filepathinput,installbutton]))
+    page.add(ft.Container(ft.Column(
+        controls=[
+            ft.Text("PSVR2Toolkit Installer",size = 35, weight = ft.FontWeight.BOLD)
+            ,ft.Container(height=30),
+            installbutton,
+            filepathinput],
+        horizontal_alignment = ft.CrossAxisAlignment.CENTER,
+        tight = True,
+    ),alignment = ft.Alignment.CENTER, expand = True,padding=ft.Padding.only(top=-100),))
     status = ft.Text("Installing...")
 
     def set_status(msg):

@@ -3,12 +3,18 @@ name = "psvr2tk-installer"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.15"
-dependencies = []
+requires-python = ">=3.14"
+dependencies = [
+    "flet>=1.2.2",
+    "githubkit>=0.18.1",
+    "pygithub>=2.11.0",
+]
 
 [project.scripts]
 psvr2tk-installer = "psvr2tk_installer:main"
 
-[build-system]
-requires = ["uv_build>=0.14.0,<0.15.0"]
-build-backend = "uv_build"
+[dependency-groups]
+dev = [
+    "nuitka>=4.4.4",
+    "pyinstaller>=6.22.3",
+]

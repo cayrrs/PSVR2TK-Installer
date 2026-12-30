@@ -1,6 +1,6 @@
 # PSVR2Toolkit Installer
 
-A very simple installer for PSVR2Toolkit
+A very simple installer for [PSVR2Toolkit](https://github.com/BnuuySolutions/PSVR2Toolkit)
 
 # Usage
 >Open the Installer's exe

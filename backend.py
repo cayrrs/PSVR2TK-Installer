@@ -8,13 +8,17 @@ import zipfile
 defaultInstallPath = r"C:\Program Files (x86)\Steam\steamapps\common\PlayStation VR2 App\SteamVR_Plug-In\bin\win64"
 
 
-def getfilepath():
-    if(os.path.exists(defaultInstallPath)):
-        return defaultInstallPath
-    else:
-        return None
+def verifyFilePath(directory):
+    if not directory:
+        return "unknown"
+    directory = Path(directory)
+    if (directory / "driver_playstation_vr2_orig.dll").exists():
+        return "installed"
+    if (directory / "driver_playstation_vr2.dll").exists():
+        return "ready"
+    return "unknown" 
 
-def uninstall(directory):
+def uninstall(directory):   
     for item in Path(directory).iterdir():
         if item.name == "driver_playstation_vr2_orig.dll":
             continue

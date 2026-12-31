@@ -24,6 +24,7 @@ def main(page: ft.Page):
             refresh()
 
     def refresh():
+        global branch
         state = backend.verifyFilePath(pathField.value)
         icon, color, text = {
             "ready": (ft.Icons.CHECK_CIRCLE, ft.Colors.GREEN, "Driver found. Ready to install."),
@@ -36,6 +37,7 @@ def main(page: ft.Page):
         installButton.disabled = state == "unknown"
         installButton.content = "Reinstall" if state == "installed" else "Install"
         uninstallButton.disabled = state != "installed"
+        branch = branchButtons.selected
         page.update()
 
     async def close_app():
@@ -64,7 +66,7 @@ def main(page: ft.Page):
             if reinstall:
                 report("Removing old installation...")
                 await asyncio.to_thread(backend.uninstall, directory)
-            await asyncio.to_thread(backend.install, directory, report)
+            await asyncio.to_thread(backend.install, directory, report, branch=branch)
         except Exception as ex:
             set_busy(False)
             refresh()
@@ -107,6 +109,9 @@ def main(page: ft.Page):
         backend.uninstall(pathField.value)
         refresh()
 
+    def handle_branch_change(e: ft.Event[ft.SegmentedButton]):
+        refresh()
+
     pathField = ft.TextField(label="Toolkit Installation Path", expand=True)
     browseButton = ft.IconButton(icon=ft.Icons.FOLDER_OPEN, tooltip="Browse", on_click=browse)
     statusIcon = ft.Icon(ft.Icons.CHECK_CIRCLE, color=ft.Colors.GREEN)
@@ -116,6 +121,7 @@ def main(page: ft.Page):
     loadingBar = ft.ProgressBar(visible=False)
     if (backend.verifyFilePath(STEAM_FILE_PATH) != "unknown"):
         pathField.value = STEAM_FILE_PATH
+    branchButtons = ft.SegmentedButton(on_change=handle_branch_change,selected={"Stable"},segments=[ft.Segment("Stable", label=ft.Text("Stable"), icon=ft.Icon(ft.Icons.CHECK_CIRCLE)), ft.Segment("Experimental", label=ft.Text("Experimental"), icon=ft.Icon(ft.Icons.INFO))])
 
     page.add(ft.Card(content=ft.Container(
         padding=20,
@@ -123,6 +129,7 @@ def main(page: ft.Page):
             controls=[
                 ft.Row([pathField, browseButton]),
                 ft.Row([statusIcon, statusText]),
+                branchButtons,
                 loadingBar
             ],
             tight = True,
